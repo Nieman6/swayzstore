@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sways - Modern Clothing</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      /* Navigation Bar */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 5%;
+        background-color: #fff;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        text-decoration: none;
+        letter-spacing: 1px;
+      }
+
+      .logo span {
+        color: #e74c3c;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin: 0 1.2rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #2c3e50;
+        font-weight: 500;
+        font-size: 1.1rem;
+        transition: color 0.3s;
+        cursor: pointer;
+      }
+
+      .nav-links a:hover {
+        color: #e74c3c;
+      }
+
+      .icons i {
+        font-size: 1.4rem;
+        margin-left: 1.5rem;
+        color: #2c3e50;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .icons i:hover {
+        color: #e74c3c;
+      }
+
+      /* 3D Slider Section - FIXED */
+      .slider-container {
+        margin-top: 80px;
+        position: relative;
+        height: 80vh;
+        overflow: hidden;
+        perspective: 1000px;
+      }
+
+      .slider {
+        width: 300%;
+        height: 100%;
+        display: flex;
+        transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        transform-style: preserve-3d;
+      }
+
+      .slide {
+        width: 33.33%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 10%;
+        color: white;
+        text-align: center;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .slide:nth-child(1) {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("images/crop.jpg");
+      }
+
+      .slide:nth-child(2) {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("images/sweater.jpg");
+      }
+
+      .slide:nth-child(3) {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80");
+      }
+
+      .slide h2 {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        transform: translateZ(50px);
+      }
+
+      .slide p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin-bottom: 2rem;
+        transform: translateZ(30px);
+      }
+
+      .btn {
+        padding: 1rem 2.5rem;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        transform: translateZ(40px);
+      }
+
+      .btn:hover {
+        background-color: #c0392b;
+        transform: translateY(-5px) translateZ(40px);
+      }
+
+      .slider-controls {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+      }
+
+      .slider-controls span {
+        width: 12px;
+        height: 12px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        margin: 0 8px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .slider-controls span.active {
+        background-color: white;
+      }
+
+      /* Rest of the CSS remains exactly the same... */
+      /* Products Section */
+      .products {
+        padding: 5rem 5%;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #2c3e50;
+      }
+
+      .section-subtitle {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        margin-bottom: 3rem;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .product-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .product-img {
+        height: 250px;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .product-info {
+        padding: 1.5rem;
+      }
+
+      .product-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+      }
+
+      .product-price {
+        font-size: 1.3rem;
+        color: #e74c3c;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .product-btn {
+        padding: 0.7rem 1.5rem;
+        background-color: #2c3e50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .product-btn:hover {
+        background-color: #1a252f;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 5rem 5%;
+        background-color: #2c3e50;
+        color: white;
+        text-align: center;
+      }
+
+      .contact .section-title {
+        color: white;
+      }
+
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+
+      .form-group textarea {
+        height: 150px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        padding: 1rem 2.5rem;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .submit-btn:hover {
+        background-color: #c0392b;
+      }
+
+      /* Footer */
+      footer {
+        padding: 2rem 5%;
+        background-color: #1a252f;
+        color: white;
+        text-align: center;
+      }
+
+      .social-icons {
+        margin-bottom: 1rem;
+      }
+
+      .social-icons i {
+        font-size: 1.5rem;
+        margin: 0 1rem;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .social-icons i:hover {
+        color: #e74c3c;
+      }
+
+      .copyright {
+        font-size: 0.9rem;
+        color: #95a5a6;
+      }
+
+      /* Tab Content */
+      .tab-content {
+        display: none;
+        padding: 5rem 5%;
+        background-color: white;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .tab-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        color: #2c3e50;
+      }
+
+      .collection-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .collection-card {
+        position: relative;
+        height: 400px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .collection-img {
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.5s;
+      }
+
+      .collection-card:hover .collection-img {
+        transform: scale(1.05);
+      }
+
+      .collection-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 2rem;
+        color: white;
+      }
+
+      .collection-name {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Categories Section */
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .category-card {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+      }
+
+      .category-card:hover {
+        transform: translateY(-5px);
+        background-color: #e74c3c;
+        color: white;
+      }
+
+      .category-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .category-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      /* Sale Section */
+      .sale-banner {
+        background: linear-gradient(to right, #e74c3c, #c0392b);
+        color: white;
+        padding: 3rem;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 3rem;
+      }
+
+      .sale-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .sale-timer {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .timer-unit {
+        background-color: rgba(0, 0, 0, 0.2);
+        padding: 1rem;
+        border-radius: 5px;
+        min-width: 80px;
+      }
+
+      .timer-value {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .timer-label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+
+      /* Collection Page Styles */
+      .collection-hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 150px 0 100px;
+        margin-bottom: 60px;
+      }
+
+      .collection-hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+      }
+
+      .collection-hero p {
+        font-size: 18px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .collection-filter {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        background: none;
+        border: none;
+        padding: 10px 20px;
+        margin: 0 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-bottom: 2px solid transparent;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        color: #e74c3c;
+        border-bottom: 2px solid #e74c3c;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+      }
+
+      .product-category {
+        color: #e74c3c;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+      }
+
+      .product-name {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .product-price {
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        font-size: 18px;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: #e74c3c;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-column ul li a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column ul li a:hover {
+        color: #e74c3c;
+      }
+
+      .newsletter-form {
+        display: flex;
+        margin-top: 15px;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        background: #333;
+        color: white;
+      }
+
+      .newsletter-form button {
+        padding: 10px 15px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* New Styles for Search, Cart, and User Functionality */
+      .search-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+      }
+
+      .search-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .search-container {
+        width: 80%;
+        max-width: 600px;
+        text-align: center;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 20px;
+        font-size: 1.5rem;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid #e74c3c;
+        color: white;
+        outline: none;
+      }
+
+      .search-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .close-search {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+      }
+
+      .search-results {
+        margin-top: 20px;
+        max-height: 400px;
+        overflow-y: auto;
+        text-align: left;
+      }
+
+      .search-result-item {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .search-result-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .cart-overlay {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100%;
+        background-color: white;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        z-index: 2000;
+        transition: right 0.3s;
+        overflow-y: auto;
+      }
+
+      .cart-overlay.active {
+        right: 0;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .cart-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .close-cart {
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .cart-items {
+        padding: 20px;
+      }
+
+      .cart-item {
+        display: flex;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .cart-item-img {
+        width: 80px;
+        height: 80px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 5px;
+      }
+
+      .cart-item-details {
+        flex: 1;
+        padding-left: 15px;
+      }
+
+      .cart-item-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .cart-item-price {
+        color: #e74c3c;
+        font-weight: 600;
+      }
+
+      .cart-item-quantity {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+      }
+
+      .quantity-btn {
+        width: 25px;
+        height: 25px;
+        background-color: #f8f9fa;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+
+      .quantity-input {
+        width: 40px;
+        text-align: center;
+        margin: 0 10px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        padding: 5px;
+      }
+
+      .remove-item {
+        color: #e74c3c;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 0.9rem;
+      }
+
+      .cart-total {
+        padding: 20px;
+        border-top: 1px solid #eee;
+        font-size: 1.2rem;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .checkout-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-top: 20px;
+      }
+
+      .checkout-btn:hover {
+        background-color: #c0392b;
+      }
+
+      .user-overlay {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100%;
+        background-color: white;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        z-index: 2000;
+        transition: right 0.3s;
+        overflow-y: auto;
+      }
+
+      .user-overlay.active {
+        right: 0;
+      }
+
+      .user-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .user-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .close-user {
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .user-content {
+        padding: 20px;
+      }
+
+      .user-form {
+        margin-bottom: 30px;
+      }
+
+      .user-form h3 {
+        margin-bottom: 15px;
+        color: #2c3e50;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+
+      .user-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #2c3e50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .user-btn:hover {
+        background-color: #1a252f;
+      }
+
+      .user-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .user-action-btn {
+        padding: 12px;
+        background-color: #f8f9fa;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        text-align: left;
+      }
+
+      .user-action-btn:hover {
+        background-color: #e9ecef;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #e74c3c;
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 0.7rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .cart-icon-container {
+        position: relative;
+        display: inline-block;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .slide h2 {
+          font-size: 2.5rem;
+        }
+
+        .slide p {
+          font-size: 1rem;
+        }
+
+        .sale-timer {
+          flex-wrap: wrap;
+        }
+
+        .collection-filter {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .filter-btn {
+          margin: 5px;
+        }
+
+        .cart-overlay,
+        .user-overlay {
+          width: 100%;
+          right: -100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <a href="#" class="logo">Swayzstore<span>.</span></a>
+      <ul class="nav-links">
+        <li><a class="nav-tab" data-tab="home">Home</a></li>
+        <li><a class="nav-tab" data-tab="new-arrivals">New Arrivals</a></li>
+        <li><a class="nav-tab" data-tab="collections">Collections</a></li>
+        <li><a class="nav-tab" data-tab="categories">Categories</a></li>
+        <li><a class="nav-tab" data-tab="sale">Sale</a></li>
+      </ul>
+      <div class="icons">
+        <i class="fas fa-search" id="search-icon"></i>
+        <div class="cart-icon-container">
+          <i class="fas fa-shopping-cart" id="cart-icon"></i>
+          <span class="cart-count">0</span>
+        </div>
+        <i class="fas fa-user" id="user-icon"></i>
+      </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search for products..."
+          id="search-input"
+        />
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <div class="close-search" id="close-search">
+        <i class="fas fa-times"></i>
+      </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay">
+      <div class="cart-header">
+        <h2 class="cart-title">Your Cart</h2>
+        <div class="close-cart" id="close-cart">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <!-- Cart items will be dynamically added here -->
+      </div>
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">
+        Proceed to Checkout
+      </button>
+    </div>
+
+    <!-- User Overlay -->
+    <div class="user-overlay" id="user-overlay">
+      <div class="user-header">
+        <h2 class="user-title">Account</h2>
+        <div class="close-user" id="close-user">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="user-content">
+        <div class="user-form">
+          <h3>Login</h3>
+          <input type="email" class="form-input" placeholder="Email" />
+          <input type="password" class="form-input" placeholder="Password" />
+          <button class="user-btn">Login</button>
+        </div>
+        <div class="user-actions">
+          <button class="user-action-btn">Order History</button>
+          <button class="user-action-btn">Wishlist</button>
+          <button class="user-action-btn">Account Settings</button>
+          <button class="user-action-btn">Help Center</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Tab (Slider and Products) -->
+    <div id="home" class="tab-content active">
+      <!-- 3D Slider Section -->
+      <div class="slider-container">
+        <div class="slider">
+          <div class="slide">
+            <h2>New Summer Collection</h2>
+            <p>
+              Discover our latest summer styles designed for comfort and
+              elegance.
+            </p>
+            <button class="btn">Shop Now</button>
+          </div>
+          <div class="slide">
+            <h2>Autumn Essentials</h2>
+            <p>
+              Get ready for the cooler days with our warm and stylish autumn
+              collection.
+            </p>
+            <button class="btn">Explore</button>
+          </div>
+          <div class="slide">
+            <h2>Exclusive Winter Line</h2>
+            <p>
+              Stay warm and fashionable with our premium winter clothing line.
+            </p>
+            <button class="btn">Discover</button>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <span class="active"></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Products Section -->
+      <section class="products">
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-subtitle">Discover the latest trends in fashion</p>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <div
+              class="product-img"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">Classic White Tee</h3>
+              <p class="product-price">$29.99</p>
+              <button
+                class="product-btn add-to-cart"
+                data-id="1"
+                data-name="Classic White Tee"
+                data-price="29.99"
+                data-image="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div
+              class="product-img"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1583744946564-b52ae1c2c5e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">Denim Jacket</h3>
+              <p class="product-price">$59.99</p>
+              <button
+                class="product-btn add-to-cart"
+                data-id="2"
+                data-name="Denim Jacket"
+                data-price="59.99"
+                data-image="https://images.unsplash.com/photo-1583744946564-b52ae1c2c5e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div
+              class="product-img"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=436&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">Summer Dress</h3>
+              <p class="product-price">$49.99</p>
+              <button
+                class="product-btn add-to-cart"
+                data-id="3"
+                data-name="Summer Dress"
+                data-price="49.99"
+                data-image="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=436&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div
+              class="product-img"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=480&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">Casual Blazer</h3>
+              <p class="product-price">$79.99</p>
+              <button
+                class="product-btn add-to-cart"
+                data-id="4"
+                data-name="Casual Blazer"
+                data-price="79.99"
+                data-image="https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=480&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- New Arrivals Tab -->
+    <div id="new-arrivals" class="tab-content">
+      <h2 class="tab-title">New Arrivals</h2>
+      <p class="section-subtitle">Check out our latest additions</p>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="background-image: url('images/crop.jpg')"
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">Striped Shirt</h3>
+            <p class="product-price">$45.99</p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="5"
+              data-name="Striped Shirt"
+              data-price="45.99"
+              data-image="images/crop.jpg"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="background-image: url('images/sweater.jpg')"
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">Leather Biker Jacket</h3>
+            <p class="product-price">$129.99</p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="6"
+              data-name="Leather Biker Jacket"
+              data-price="129.99"
+              data-image="images/sweater.jpg"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=480&q=80');
+            "
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">Formal Suit</h3>
+            <p class="product-price">$199.99</p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="7"
+              data-name="Formal Suit"
+              data-price="199.99"
+              data-image="https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=480&q=80"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80');
+            "
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">Knit Sweater</h3>
+            <p class="product-price">$89.99</p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="8"
+              data-name="Knit Sweater"
+              data-price="89.99"
+              data-image="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collections Tab -->
+    <div id="collections" class="tab-content">
+      <!-- Hero Section -->
+      <section class="collection-hero">
+        <div class="container">
+          <h1>Our Collection</h1>
+          <p>
+            Discover our latest arrivals and timeless essentials crafted with
+            precision and style.
+          </p>
+        </div>
+      </section>
+
+      <div class="container">
+        <!-- Collection Filter -->
+        <div class="collection-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="men">Men</button>
+          <button class="filter-btn" data-filter="women">Women</button>
+          <button class="filter-btn" data-filter="accessories">
+            Accessories
+          </button>
+          <button class="filter-btn" data-filter="new">New Arrivals</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid">
+          <!-- Product 1 -->
+          <div class="product-card" data-category="men new">
+            <img
+              src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              alt="Men's Jacket"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Men</div>
+              <h3 class="product-name">Classic Wool Jacket</h3>
+              <div class="product-price">$189.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="9"
+                data-name="Classic Wool Jacket"
+                data-price="189.99"
+                data-image="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="product-card" data-category="women new">
+            <img
+              src="https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Women's Dress"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Women</div>
+              <h3 class="product-name">Elegant Evening Dress</h3>
+              <div class="product-price">$149.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="10"
+                data-name="Elegant Evening Dress"
+                data-price="149.99"
+                data-image="https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="product-card" data-category="accessories">
+            <img
+              src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=633&q=80"
+              alt="Leather Bag"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Accessories</div>
+              <h3 class="product-name">Leather Crossbody Bag</h3>
+              <div class="product-price">$79.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="11"
+                data-name="Leather Crossbody Bag"
+                data-price="79.99"
+                data-image="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=633&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="product-card" data-category="men">
+            <img
+              src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              alt="Men's Shirt"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Men</div>
+              <h3 class="product-name">Premium Cotton Shirt</h3>
+              <div class="product-price">$59.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="12"
+                data-name="Premium Cotton Shirt"
+                data-price="59.99"
+                data-image="https://images.unsplash.com/photo-1503341504253-dff4815485f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="product-card" data-category="women">
+            <img
+              src="https://images.unsplash.com/photo-1529903384028-929ae5dccdf1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Women's Blouse"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Women</div>
+              <h3 class="product-name">Silk Blouse</h3>
+              <div class="product-price">$89.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="13"
+                data-name="Silk Blouse"
+                data-price="89.99"
+                data-image="https://images.unsplash.com/photo-1529903384028-929ae5dccdf1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="product-card" data-category="accessories new">
+            <img
+              src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Sunglasses"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Accessories</div>
+              <h3 class="product-name">Classic Aviator Sunglasses</h3>
+              <div class="product-price">$129.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="14"
+                data-name="Classic Aviator Sunglasses"
+                data-price="129.99"
+                data-image="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 7 -->
+          <div class="product-card" data-category="men">
+            <img
+              src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=633&q=80"
+              alt="Men's Jeans"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Men</div>
+              <h3 class="product-name">Slim Fit Jeans</h3>
+              <div class="product-price">$79.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="15"
+                data-name="Slim Fit Jeans"
+                data-price="79.99"
+                data-image="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=633&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 8 -->
+          <div class="product-card" data-category="women new">
+            <img
+              src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              alt="Women's Sweater"
+              class="product-image"
+            />
+            <div class="product-info">
+              <div class="product-category">Women</div>
+              <h3 class="product-name">Cashmere Sweater</h3>
+              <div class="product-price">$129.99</div>
+              <button
+                class="product-btn add-to-cart"
+                data-id="16"
+                data-name="Cashmere Sweater"
+                data-price="129.99"
+                data-image="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Tab -->
+    <div id="categories" class="tab-content">
+      <h2 class="tab-title">Categories</h2>
+      <p class="section-subtitle">Browse by category</p>
+
+      <div class="categories-grid">
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-tshirt"></i>
+          </div>
+          <h3 class="category-name">Tops</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-vest"></i>
+          </div>
+          <h3 class="category-name">Outerwear</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-ring"></i>
+          </div>
+          <h3 class="category-name">Accessories</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-shoe-prints"></i>
+          </div>
+          <h3 class="category-name">Footwear</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-gem"></i>
+          </div>
+          <h3 class="category-name">Jewelry</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-glasses"></i>
+          </div>
+          <h3 class="category-name">Eyewear</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sale Tab -->
+    <div id="sale" class="tab-content">
+      <h2 class="tab-title">Sale</h2>
+      <p class="section-subtitle">Limited time offers - up to 50% off</p>
+
+      <div class="sale-banner">
+        <h2 class="sale-title">SUMMER SALE</h2>
+        <p>Huge discounts on selected items. Offer ends soon!</p>
+
+        <div class="sale-timer">
+          <div class="timer-unit">
+            <div class="timer-value" id="days">02</div>
+            <div class="timer-label">Days</div>
+          </div>
+          <div class="timer-unit">
+            <div class="timer-value" id="hours">12</div>
+            <div class="timer-label">Hours</div>
+          </div>
+          <div class="timer-unit">
+            <div class="timer-value" id="minutes">45</div>
+            <div class="timer-label">Minutes</div>
+          </div>
+          <div class="timer-unit">
+            <div class="timer-value" id="seconds">30</div>
+            <div class="timer-label">Seconds</div>
+          </div>
+        </div>
+
+        <button class="btn">Shop Sale Items</button>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80');
+            "
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">
+              Casual Shirt <span class="sale-badge">30% OFF</span>
+            </h3>
+            <p class="product-price">
+              <span
+                style="
+                  text-decoration: line-through;
+                  color: #95a5a6;
+                  font-size: 1rem;
+                "
+                >$59.99</span
+              >
+              $41.99
+            </p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="17"
+              data-name="Casual Shirt"
+              data-price="41.99"
+              data-image="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1593030103066-0093718efeb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80');
+            "
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">
+              Sneakers <span class="sale-badge">25% OFF</span>
+            </h3>
+            <p class="product-price">
+              <span
+                style="
+                  text-decoration: line-through;
+                  color: #95a5a6;
+                  font-size: 1rem;
+                "
+                >$89.99</span
+              >
+              $67.49
+            </p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="18"
+              data-name="Sneakers"
+              data-price="67.49"
+              data-image="https://images.unsplash.com/photo-1593030103066-0093718efeb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1582142306909-195724d3a58c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1746&q=80');
+            "
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">
+              Designer Bag <span class="sale-badge">40% OFF</span>
+            </h3>
+            <p class="product-price">
+              <span
+                style="
+                  text-decoration: line-through;
+                  color: #95a5a6;
+                  font-size: 1rem;
+                "
+                >$129.99</span
+              >
+              $77.99
+            </p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="19"
+              data-name="Designer Bag"
+              data-price="77.99"
+              data-image="https://images.unsplash.com/photo-1582142306909-195724d3a58c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1746&q=80"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div
+            class="product-img"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=480&q=80');
+            "
+          ></div>
+          <div class="product-info">
+            <h3 class="product-title">
+              Blazer <span class="sale-badge">35% OFF</span>
+            </h3>
+            <p class="product-price">
+              <span
+                style="
+                  text-decoration: line-through;
+                  color: #95a5a6;
+                  font-size: 1rem;
+                "
+                >$99.99</span
+              >
+              $64.99
+            </p>
+            <button
+              class="product-btn add-to-cart"
+              data-id="20"
+              data-name="Blazer"
+              data-price="64.99"
+              data-image="https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=480&q=80"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">We'd love to hear from you</p>
+
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" placeholder="Enter your email" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea
+            id="message"
+            placeholder="Type your message here"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About Sways</h3>
+            <p>
+              Sways is a contemporary clothing brand that blends timeless style
+              with modern aesthetics.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Shop</h3>
+            <ul>
+              <li><a href="#">Men's Collection</a></li>
+              <li><a href="#">Women's Collection</a></li>
+              <li><a href="#">Accessories</a></li>
+              <li><a href="#">New Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Shipping & Returns</a></li>
+              <li><a href="#">Size Guide</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>Subscribe to get special offers and style tips.</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your email address" />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="social-icons">
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-pinterest"></i>
+        </div>
+        <p class="copyright">© 2023 Sways Clothing. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // 3D Slider Functionality
+      const slider = document.querySelector(".slider");
+      const slides = document.querySelectorAll(".slide");
+      const controls = document.querySelectorAll(".slider-controls span");
+      let currentSlide = 0;
+
+      function goToSlide(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+
+        slider.style.transform = `translateX(-${index * 33.33}%)`;
+
+        // Update active control
+        controls.forEach((control) => control.classList.remove("active"));
+        controls[index].classList.add("active");
+
+        currentSlide = index;
+      }
+
+      // Auto slide
+      setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 5000);
+
+      // Control click events
+      controls.forEach((control, index) => {
+        control.addEventListener("click", () => {
+          goToSlide(index);
+        });
+      });
+
+      // Tab functionality
+      const tabs = document.querySelectorAll(".nav-tab");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const tabId = tab.getAttribute("data-tab");
+
+          // Hide all tab contents
+          tabContents.forEach((content) => {
+            content.classList.remove("active");
+          });
+
+          // Show selected tab content
+          document.getElementById(tabId).classList.add("active");
+
+          // Update active tab
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          // Scroll to top
+          window.scrollTo(0, 0);
+        });
+      });
+
+      // Sale countdown timer
+      function updateCountdown() {
+        const days = document.getElementById("days");
+        const hours = document.getElementById("hours");
+        const minutes = document.getElementById("minutes");
+        const seconds = document.getElementById("seconds");
+
+        let sec = parseInt(seconds.innerText);
+        let min = parseInt(minutes.innerText);
+        let hrs = parseInt(hours.innerText);
+        let ds = parseInt(days.innerText);
+
+        sec--;
+
+        if (sec < 0) {
+          sec = 59;
+          min--;
+
+          if (min < 0) {
+            min = 59;
+            hrs--;
+
+            if (hrs < 0) {
+              hrs = 23;
+              ds--;
+
+              if (ds < 0) {
+                // Timer ended
+                ds = 0;
+                hrs = 0;
+                min = 0;
+                sec = 0;
+                clearInterval(timerInterval);
+              }
+            }
+          }
+        }
+
+        days.innerText = ds.toString().padStart(2, "0");
+        hours.innerText = hrs.toString().padStart(2, "0");
+        minutes.innerText = min.toString().padStart(2, "0");
+        seconds.innerText = sec.toString().padStart(2, "0");
+      }
+
+      const timerInterval = setInterval(updateCountdown, 1000);
+
+      // Filter functionality for Collections tab
+      document.addEventListener("DOMContentLoaded", function () {
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const productCards = document.querySelectorAll(
+          ".product-card[data-category]"
+        );
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            // Remove active class from all buttons
+            filterButtons.forEach((btn) => btn.classList.remove("active"));
+
+            // Add active class to clicked button
+            this.classList.add("active");
+
+            const filterValue = this.getAttribute("data-filter");
+
+            // Filter products
+            productCards.forEach((card) => {
+              if (
+                filterValue === "all" ||
+                card.getAttribute("data-category").includes(filterValue)
+              ) {
+                card.style.display = "block";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+      });
+
+      // Search functionality
+      const searchIcon = document.getElementById("search-icon");
+      const searchOverlay = document.getElementById("search-overlay");
+      const closeSearch = document.getElementById("close-search");
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+
+      // Sample product data for search
+      const products = [
+        { id: 1, name: "Classic White Tee", price: 29.99, category: "Tops" },
+        { id: 2, name: "Denim Jacket", price: 59.99, category: "Outerwear" },
+        { id: 3, name: "Summer Dress", price: 49.99, category: "Dresses" },
+        { id: 4, name: "Casual Blazer", price: 79.99, category: "Outerwear" },
+        { id: 5, name: "Striped Shirt", price: 45.99, category: "Tops" },
+        {
+          id: 6,
+          name: "Leather Biker Jacket",
+          price: 129.99,
+          category: "Outerwear",
+        },
+        { id: 7, name: "Formal Suit", price: 199.99, category: "Suits" },
+        { id: 8, name: "Knit Sweater", price: 89.99, category: "Tops" },
+        {
+          id: 9,
+          name: "Classic Wool Jacket",
+          price: 189.99,
+          category: "Outerwear",
+        },
+        {
+          id: 10,
+          name: "Elegant Evening Dress",
+          price: 149.99,
+          category: "Dresses",
+        },
+        {
+          id: 11,
+          name: "Leather Crossbody Bag",
+          price: 79.99,
+          category: "Accessories",
+        },
+        {
+          id: 12,
+          name: "Premium Cotton Shirt",
+          price: 59.99,
+          category: "Tops",
+        },
+        { id: 13, name: "Silk Blouse", price: 89.99, category: "Tops" },
+        {
+          id: 14,
+          name: "Classic Aviator Sunglasses",
+          price: 129.99,
+          category: "Accessories",
+        },
+        { id: 15, name: "Slim Fit Jeans", price: 79.99, category: "Bottoms" },
+        { id: 16, name: "Cashmere Sweater", price: 129.99, category: "Tops" },
+        { id: 17, name: "Casual Shirt", price: 41.99, category: "Tops" },
+        { id: 18, name: "Sneakers", price: 67.49, category: "Footwear" },
+        { id: 19, name: "Designer Bag", price: 77.99, category: "Accessories" },
+        { id: 20, name: "Blazer", price: 64.99, category: "Outerwear" },
+      ];
+
+      // Open search overlay
+      searchIcon.addEventListener("click", () => {
+        searchOverlay.classList.add("active");
+        searchInput.focus();
+      });
+
+      // Close search overlay
+      closeSearch.addEventListener("click", () => {
+        searchOverlay.classList.remove("active");
+        searchInput.value = "";
+        searchResults.innerHTML = "";
+      });
+
+      // Search functionality
+      searchInput.addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        searchResults.innerHTML = "";
+
+        if (searchTerm.length > 0) {
+          const filteredProducts = products.filter(
+            (product) =>
+              product.name.toLowerCase().includes(searchTerm) ||
+              product.category.toLowerCase().includes(searchTerm)
+          );
+
+          if (filteredProducts.length > 0) {
+            filteredProducts.forEach((product) => {
+              const resultItem = document.createElement("div");
+              resultItem.className = "search-result-item";
+              resultItem.innerHTML = `
+                <div>${product.name}</div>
+                <div style="font-size: 0.9rem; color: #ccc;">${product.category} - $${product.price}</div>
+              `;
+              resultItem.addEventListener("click", () => {
+                // Navigate to product or add to cart
+                alert(`You selected: ${product.name}`);
+                searchOverlay.classList.remove("active");
+                searchInput.value = "";
+                searchResults.innerHTML = "";
+              });
+              searchResults.appendChild(resultItem);
+            });
+          } else {
+            searchResults.innerHTML =
+              "<div class='search-result-item'>No products found</div>";
+          }
+        }
+      });
+
+      // Cart functionality
+      const cartIcon = document.getElementById("cart-icon");
+      const cartOverlay = document.getElementById("cart-overlay");
+      const closeCart = document.getElementById("close-cart");
+      const cartItems = document.getElementById("cart-items");
+      const cartTotalPrice = document.getElementById("cart-total-price");
+      const checkoutBtn = document.getElementById("checkout-btn");
+      const cartCount = document.querySelector(".cart-count");
+
+      let cart = [];
+
+      // Open cart overlay
+      cartIcon.addEventListener("click", () => {
+        cartOverlay.classList.add("active");
+      });
+
+      // Close cart overlay
+      closeCart.addEventListener("click", () => {
+        cartOverlay.classList.remove("active");
+      });
+
+      // Add to cart functionality
+      document.querySelectorAll(".add-to-cart").forEach((button) => {
+        button.addEventListener("click", (e) => {
+          const productId = e.target.getAttribute("data-id");
+          const productName = e.target.getAttribute("data-name");
+          const productPrice = parseFloat(e.target.getAttribute("data-price"));
+          const productImage = e.target.getAttribute("data-image");
+
+          // Check if product is already in cart
+          const existingItem = cart.find((item) => item.id === productId);
+
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            cart.push({
+              id: productId,
+              name: productName,
+              price: productPrice,
+              image: productImage,
+              quantity: 1,
+            });
+          }
+
+          updateCart();
+          cartOverlay.classList.add("active");
+
+          // Show confirmation
+          alert(`${productName} added to cart!`);
+        });
+      });
+
+      // Update cart display
+      function updateCart() {
+        cartItems.innerHTML = "";
+        let total = 0;
+        let totalItems = 0;
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = "<p>Your cart is empty</p>";
+        } else {
+          cart.forEach((item) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            totalItems += item.quantity;
+
+            const cartItem = document.createElement("div");
+            cartItem.className = "cart-item";
+            cartItem.innerHTML = `
+              <div class="cart-item-img" style="background-image: url('${
+                item.image
+              }')"></div>
+              <div class="cart-item-details">
+                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                <div class="cart-item-quantity">
+                  <button class="quantity-btn decrease" data-id="${
+                    item.id
+                  }">-</button>
+                  <input type="number" class="quantity-input" value="${
+                    item.quantity
+                  }" min="1" data-id="${item.id}">
+                  <button class="quantity-btn increase" data-id="${
+                    item.id
+                  }">+</button>
+                </div>
+                <div class="remove-item" data-id="${item.id}">Remove</div>
+              </div>
+            `;
+            cartItems.appendChild(cartItem);
+          });
+        }
+
+        cartTotalPrice.textContent = `$${total.toFixed(2)}`;
+        cartCount.textContent = totalItems;
+
+        // Add event listeners to quantity buttons
+        document.querySelectorAll(".decrease").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = e.target.getAttribute("data-id");
+            const item = cart.find((item) => item.id === id);
+            if (item.quantity > 1) {
+              item.quantity -= 1;
+              updateCart();
+            }
+          });
+        });
+
+        document.querySelectorAll(".increase").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = e.target.getAttribute("data-id");
+            const item = cart.find((item) => item.id === id);
+            item.quantity += 1;
+            updateCart();
+          });
+        });
+
+        document.querySelectorAll(".quantity-input").forEach((input) => {
+          input.addEventListener("change", (e) => {
+            const id = e.target.getAttribute("data-id");
+            const item = cart.find((item) => item.id === id);
+            const newQuantity = parseInt(e.target.value);
+            if (newQuantity > 0) {
+              item.quantity = newQuantity;
+              updateCart();
+            }
+          });
+        });
+
+        document.querySelectorAll(".remove-item").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = e.target.getAttribute("data-id");
+            cart = cart.filter((item) => item.id !== id);
+            updateCart();
+          });
+        });
+      }
+
+      // Checkout functionality
+      checkoutBtn.addEventListener("click", () => {
+        if (cart.length === 0) {
+          alert("Your cart is empty!");
+        } else {
+          alert("Proceeding to checkout!");
+          // In a real application, this would redirect to a checkout page
+        }
+      });
+
+      // User functionality
+      const userIcon = document.getElementById("user-icon");
+      const userOverlay = document.getElementById("user-overlay");
+      const closeUser = document.getElementById("close-user");
+
+      // Open user overlay
+      userIcon.addEventListener("click", () => {
+        userOverlay.classList.add("active");
+      });
+
+      // Close user overlay
+      closeUser.addEventListener("click", () => {
+        userOverlay.classList.remove("active");
+      });
+    </script>
+  </body>
+</html>
